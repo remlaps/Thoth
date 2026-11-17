@@ -44,43 +44,95 @@ def rep_log10(rep):
     out = (out * 9) + 25          # 9 points per magnitude. center at 25
     return round(out, 2)
 
-def isBlacklisted(account, steem_instance=None, registryAccount=None):
-    # Use provided Steem instance or initialize from config
+def _readAccountListFile(filePath):
+    """
+    Read a private account list file (one account per line) into a set.
+
+    Args:
+        filePath (str): Path to the account list file. Empty/None disables it.
+
+    Returns:
+        set: Set of account names. Returns an empty set if the file is missing
+             or cannot be read.
+    """
+    if not filePath:
+        return set()
+
+    try:
+        with open(filePath, 'r') as f:
+            # Read lines, strip whitespace from each, and filter out empty lines
+            return {line.strip() for line in f if line.strip()}
+    except FileNotFoundError:
+        logger.debug(f"Account list file not found: {filePath}")
+        return set()
+    except OSError as e:
+        logger.error(f"Error reading account list file {filePath}: {e}")
+        return set()
+
+
+def _isOnRegistryAccountList(account, registryAccount, follow_type, steem_instance=None):
+    """
+    Check whether an account appears on a public registry account's list.
+
+    Args:
+        account (str): The account to check.
+        registryAccount (str): The registry account whose list is consulted.
+        follow_type (str): 'blog' for followed accounts, 'ignore' for muted accounts.
+        steem_instance: Optional pre-initialized Steem instance.
+
+    Returns:
+        bool: True if the account is on the requested registry list.
+    """
     s = steem_instance or initialize_steem_with_retry(node_api=config.get('STEEM', 'STEEM_API'))
     if not s:
         return False
-    
+
     if not registryAccount:
         registryAccount = config.get('CONTENT', 'REGISTRY_ACCOUNT')
-    
+
     max_retries = 3
     for attempt in range(max_retries):
         try:
-            hideAccount = s.get_following(registryAccount, account, 'ignore', 1)
-            if len(hideAccount) > 0 and hideAccount[0]['following'] == account:
+            listed = s.get_following(registryAccount, account, follow_type, 1)
+            if len(listed) > 0 and listed[0]['following'] == account:
                 return True
             return False
         except Exception as e:
             if attempt < max_retries - 1:
                 time.sleep(2)
                 continue
-            logger.error(f"Error checking blacklist status for {account}: {e}")
+            logger.error(f"Error checking registry '{follow_type}' list for {account}: {e}")
             return False
-    
+
     return False
 
-def isAuthorWhitelisted(account):
-    whiteListFile = config.get('CONTENT', 'AUTHOR_WHITELIST_FILE')
-    try:
-        with open(whiteListFile, 'r') as wlf:
-            # Read lines, strip whitespace from each, and filter out empty lines
-            whiteList = {line.strip() for line in wlf if line.strip()}
-    except FileNotFoundError:
-        # Handle the case where the whitelist file doesn't exist
-        # You might want to log this or return False by default
+
+def isBlacklisted(account, steem_instance=None, registryAccount=None):
+    # Private blacklist (local file, one account per line)
+    blackListFile = config.get('CONTENT', 'AUTHOR_BLACKLIST_FILE', fallback='')
+    if account in _readAccountListFile(blackListFile):
+        return True
+
+    # Public blacklist (muted accounts on the registry account)
+    blacklistMutedEnabled = config.getboolean('CONTENT', 'BLACKLIST_MUTED_ENABLED', fallback=True)
+    if not blacklistMutedEnabled:
         return False
-    
-    return account in whiteList
+
+    return _isOnRegistryAccountList(account, registryAccount, 'ignore', steem_instance)
+
+
+def isAuthorWhitelisted(account, steem_instance=None, registryAccount=None):
+    # Private whitelist (local file, one account per line)
+    whiteListFile = config.get('CONTENT', 'AUTHOR_WHITELIST_FILE', fallback='')
+    if account in _readAccountListFile(whiteListFile):
+        return True
+
+    # Public whitelist (followed accounts on the registry account)
+    whitelistFollowedEnabled = config.getboolean('CONTENT', 'WHITELIST_FOLLOWED_ENABLED', fallback=False)
+    if whitelistFollowedEnabled:
+        return _isOnRegistryAccountList(account, registryAccount, 'blog', steem_instance)
+
+    return False
 
 def isAuthorScreened(comment, included_posts=None, steem_instance=None):
     s = steem_instance or initialize_steem_with_retry(node_api=config.get('STEEM', 'STEEM_API'))
@@ -107,7 +159,7 @@ def isAuthorScreened(comment, included_posts=None, steem_instance=None):
         logger.debug(f"isAuthorScreened({comment['author']}) -> isBlacklisted: True")
         return True
     
-    if ( isAuthorWhitelisted(comment['author']) ):
+    if ( isAuthorWhitelisted(comment['author'], steem_instance=s) ):
         logger.debug(f"isAuthorScreened({comment['author']}) -> isAuthorWhitelisted: True")
         return False
     

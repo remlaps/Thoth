@@ -93,6 +93,9 @@ VOTE_PERCENT = 100
 
 [CONTENT]
 AUTHOR_WHITELIST_FILE = config\authorWhiteList.txt
+WHITELIST_FOLLOWED_ENABLED = False
+AUTHOR_BLACKLIST_FILE = config\authorBlackList.txt
+BLACKLIST_MUTED_ENABLED = True
 EXCLUDE_TAGS = actifit, appics, bible, booming, blurt, christianity, contest, cross-post, curation, curation-report, 
    curatorapplication, dtube, esteem, erotic, heartchurch, hive, hive-108451, hive-119463, islam, jesuschrist,
    hive, hbd, minnowsupport, nobots, norobots, nsfw, nutbox, partiko, pizzagate, pnut, porn, pornography,posh,
@@ -110,8 +113,9 @@ MIN_WORDS = 500
 MIN_WORDS_HARD = 250
 REGISTRY_ACCOUNT = penny4thoughts
 WHITELIST_REQUIRED = False
-### Implemented: REGISTRY_ACCOUNT (mutes only), MIN_WORDS, EXCLUDE_TAGS, INCLUDE_TAGS, LANGUAGE, AUTHOR_WHITELIST_FILE
-###              WHITELIST_REQUIRED, MAX_TAG_COUNT
+### Implemented: REGISTRY_ACCOUNT (mutes + follows), MIN_WORDS, EXCLUDE_TAGS, INCLUDE_TAGS, LANGUAGE,
+###              AUTHOR_WHITELIST_FILE, AUTHOR_BLACKLIST_FILE, WHITELIST_FOLLOWED_ENABLED,
+###              BLACKLIST_MUTED_ENABLED, WHITELIST_REQUIRED, MAX_TAG_COUNT
 
 ### Enable screening based on a post's engagement score.
 ###    without weeding through the account history.

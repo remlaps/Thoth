@@ -155,7 +155,10 @@ All settings live in `config/config.ini`, grouped by `[SECTION]`. The tables bel
 
 | Parameter | Description | Suggested starting value |
 |---|---|---|
-| `AUTHOR_WHITELIST_FILE` | Path to the author whitelist file. | `config\authorWhiteList.txt` |
+| `AUTHOR_WHITELIST_FILE` | Path to the private author whitelist file (one account per line). Leave empty to disable. | `config\authorWhiteList.txt` |
+| `WHITELIST_FOLLOWED_ENABLED` | When `True`, accounts followed by `REGISTRY_ACCOUNT` are also treated as whitelisted. | `False` |
+| `AUTHOR_BLACKLIST_FILE` | Path to the private author blacklist file (one account per line). Leave empty to disable. | `config\authorBlackList.txt` |
+| `BLACKLIST_MUTED_ENABLED` | When `True`, accounts muted by `REGISTRY_ACCOUNT` are treated as blacklisted. | `True` |
 | `WHITELIST_REQUIRED` | When `True`, only whitelisted authors pass screening. | `False` |
 | `EXCLUDE_TAGS` | Comma-separated tags that cause instant rejection. | *(long list in the template — includes `actifit`, `contest`, `pornography`, `test`, etc.)* |
 | `INCLUDE_TAGS` | Comma-separated tags that are enforced (posts must include them). | *(empty)* |
@@ -163,7 +166,7 @@ All settings live in `config/config.ini`, grouped by `[SECTION]`. The tables bel
 | `MAX_TAG_COUNT` | Maximum number of tags a post may carry. | `10` |
 | `MIN_WORDS` | Minimum word count for scoring (soft minimum). | `500` |
 | `MIN_WORDS_HARD` | Hard minimum word count; posts below this are rejected outright. | `250` |
-| `REGISTRY_ACCOUNT` | Account whose mute/tag history is consulted (currently used for mutes only). | `penny4thoughts` |
+| `REGISTRY_ACCOUNT` | Account whose public mute (blacklist) and follow (whitelist) lists are consulted. | `penny4thoughts` |
 | `MAX_DOWNVOTES` | Maximum allowed downvotes. **Not implemented** — loaded but not used. | `5` |
 | `MAX_MENTION_COUNT` | Maximum allowed mentions. **Not implemented** — loaded but not used. | `10` |
 | `MAX_VOTING_SERVICE_PCT` | Maximum allowed voting-service usage %. **Not implemented** — loaded but not used. | `25` |

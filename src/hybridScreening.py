@@ -269,7 +269,7 @@ class HybridScreening:
             }
 
         # Rule 8: Whitelisted authors bypass all other checks (word count already checked)
-        if isAuthorWhitelisted(author):
+        if isAuthorWhitelisted(author, steem_instance=self.steem):
             logger.info(f"Rule-based acceptance: {author}/{permlink} is whitelisted and passed all prior hard checks")
             return {
                 'passed': True,
