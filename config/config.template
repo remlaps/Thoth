@@ -65,6 +65,10 @@ TARGET_HIVE_INACTIVITY_DAYS = 180
 [BLOG]
 CURATED_AUTHOR_WEIGHT = 660
 DELEGATOR_WEIGHT = 2100
+# Pay Thoth's own post rewards entirely as Steem Power (power-up).
+# True  = 100% power-up
+# False = network default 50% liquid / 50% power-up
+FULL_POWER_UP = False
 IMAGE_FOR_INTRO = https://cdn.steemitimages.com/DQmWzfm1qyb9c5hir4cC793FJCzMzShQr1rPK9sbUY6mMDq/image.png
 IMAGE_FOR_REPLIES = https://cdn.steemitimages.com/DQmW2gQy8hsvsVAgNicfK9qm6LpUuA6J4bc7J8Lxp35nQan/image.png
 

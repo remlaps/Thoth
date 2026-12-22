@@ -7,6 +7,7 @@ images/aiThoth.jfif
 images/ThothAI2.png
 .vscode
 .env
+.venv/
 config/systemPrompt.txt
 config/userPrompt.txt
 config/authorWhiteList.txt
