@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+## [0.1.15-beta] - 2026-12-22
+### Added
+- **Flexible whitelist/blacklist sources**: Whitelisting and blacklisting now each support both private (local file) and public (registry account) data.
+  - Whitelist: private `AUTHOR_WHITELIST_FILE` plus optional public followed accounts via `WHITELIST_FOLLOWED_ENABLED`.
+  - Blacklist: private `AUTHOR_BLACKLIST_FILE` plus optional public muted accounts via `BLACKLIST_MUTED_ENABLED`.
+- **Power-up option**: Added `FULL_POWER_UP` in `[BLOG]` (`config/config.template`). When `True`, Thoth's own posts and replies are configured for a 100% Steem Power payout (`percent_steem_dollars = 0`); when `False` (default), the network default 50% liquid / 50% power-up split applies (`percent_steem_dollars = 10000`). Documented in `INSTALLATION.md`.
+
+### Changed
+- **Versioning**: Updated code version and status to 0.1.15-beta.
+
 ## [0.1.14-beta] - 2026-09-20
 ### Added
 - **Installation & Configuration Guide**: Added `INSTALLATION.md`, a consolidated guide covering prerequisites, installation steps, environment variables/secrets, a full parameter reference, beneficiary constraints, and troubleshooting. It carries an explicit disclaimer that the installation instructions are **untested** end-to-end.

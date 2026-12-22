@@ -20,6 +20,7 @@ Assess for 7/10 quality.
 * EXCEPTION (Creative): Lower the requirement for "Actionable Value" if narrative craft or emotional resonance is high.
 * EXCEPTION (Contests): Contest entries are permitted if the content demonstrates independent quality.
 * EXCEPTION (Photo Logs): Field notes/technical metadata qualify as "Expertise."
+* EXCEPTION (AI Quality Assurance): AI use is acknowledged by the author for quality assurance purposes ONLY.
 * REJECTION RULE: If the post is a generic personal diary lacking broader value, or fails the 7/10 threshold, respond ONLY with `DO NOT CURATE`.
 
 ## PHASE 3: CURATION REPORT

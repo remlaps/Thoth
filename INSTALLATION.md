@@ -2,7 +2,7 @@
 
 This guide is written for **developers and operators** who want to install, configure, and run a Thoth AI curation bot instance on the Steem blockchain.
 
-> **Version note:** This guide matches Thoth **0.1.14-beta**. The project is under active development — after every upgrade, review `config/config.ini`, especially settings related to post screening and beneficiary rewards.
+> **Version note:** This guide matches Thoth **0.1.15-beta**. The project is under active development — after every upgrade, review `config/config.ini`, especially settings related to post screening and beneficiary rewards.
 
 > **Secret note:** Every key, password, or token shown in this document is an *obvious placeholder* (e.g., `your_wallet_password_here`). Never paste real API keys, wallet passwords, or posting keys into `config/config.ini`, `config/config.template`, or any file you intend to commit.
 
@@ -129,6 +129,7 @@ All settings live in `config/config.ini`, grouped by `[SECTION]`. The tables bel
 | `MIN_CURATION_TIER` | Minimum quality tier required for curation: `excellent`, `good`, `fair`, `poor`, `reject`. | `fair` |
 | `VOTE_DELAY_SECONDS` | Delay (seconds) before Thoth upvotes its own posts/replies. | `1800` |
 | `VOTE_PERCENT` | Vote weight used when upvoting (percentage, 0–100). | `100` |
+| `FULL_POWER_UP` | When `True`, Thoth's own post rewards are paid 100% as Steem Power (power-up). When `False`, the network default 50% liquid / 50% power-up split is used. | `False` |
 
 ### `[AUTHOR]` — author validation & scoring rules
 
@@ -155,7 +156,10 @@ All settings live in `config/config.ini`, grouped by `[SECTION]`. The tables bel
 
 | Parameter | Description | Suggested starting value |
 |---|---|---|
-| `AUTHOR_WHITELIST_FILE` | Path to the author whitelist file. | `config\authorWhiteList.txt` |
+| `AUTHOR_WHITELIST_FILE` | Path to the private author whitelist file (one account per line). Leave empty to disable. | `config\authorWhiteList.txt` |
+| `WHITELIST_FOLLOWED_ENABLED` | When `True`, accounts followed by `REGISTRY_ACCOUNT` are also treated as whitelisted. | `False` |
+| `AUTHOR_BLACKLIST_FILE` | Path to the private author blacklist file (one account per line). Leave empty to disable. | `config\authorBlackList.txt` |
+| `BLACKLIST_MUTED_ENABLED` | When `True`, accounts muted by `REGISTRY_ACCOUNT` are treated as blacklisted. | `True` |
 | `WHITELIST_REQUIRED` | When `True`, only whitelisted authors pass screening. | `False` |
 | `EXCLUDE_TAGS` | Comma-separated tags that cause instant rejection. | *(long list in the template — includes `actifit`, `contest`, `pornography`, `test`, etc.)* |
 | `INCLUDE_TAGS` | Comma-separated tags that are enforced (posts must include them). | *(empty)* |
@@ -163,7 +167,7 @@ All settings live in `config/config.ini`, grouped by `[SECTION]`. The tables bel
 | `MAX_TAG_COUNT` | Maximum number of tags a post may carry. | `10` |
 | `MIN_WORDS` | Minimum word count for scoring (soft minimum). | `500` |
 | `MIN_WORDS_HARD` | Hard minimum word count; posts below this are rejected outright. | `250` |
-| `REGISTRY_ACCOUNT` | Account whose mute/tag history is consulted (currently used for mutes only). | `penny4thoughts` |
+| `REGISTRY_ACCOUNT` | Account whose public mute (blacklist) and follow (whitelist) lists are consulted. | `penny4thoughts` |
 | `MAX_DOWNVOTES` | Maximum allowed downvotes. **Not implemented** — loaded but not used. | `5` |
 | `MAX_MENTION_COUNT` | Maximum allowed mentions. **Not implemented** — loaded but not used. | `10` |
 | `MAX_VOTING_SERVICE_PCT` | Maximum allowed voting-service usage %. **Not implemented** — loaded but not used. | `25` |
