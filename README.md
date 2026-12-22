@@ -1,6 +1,6 @@
 # Thoth
 
-**Version:** 0.1.14-beta
+**Version:** 0.1.15-beta
 
 Thoth is an open-source AI curation bot for the [Steem blockchain](https://steem.com).
 

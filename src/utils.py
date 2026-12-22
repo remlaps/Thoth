@@ -67,7 +67,7 @@ def screenPost(comment, included_posts=None, steem_instance=None):
     if ( authorValidation.isAuthorScreened(comment, included_posts=included_posts, steem_instance=s)):
         return "Author screened"
       
-    if ( authorValidation.isAuthorWhitelisted(comment['author'])):
+    if ( authorValidation.isAuthorWhitelisted(comment['author'], steem_instance=s)):
         ### This includes the fast follower counts (total & adjusted followers and follwers per month.)
         return "Accept"
     

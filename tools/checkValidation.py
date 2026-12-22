@@ -139,7 +139,7 @@ def main():
     min_rep = validator.get_int('AUTHOR', 'MIN_REPUTATION', 0)
     
     status_bl  = isBlacklisted(author, steem_instance=s)
-    status_wl  = isAuthorWhitelisted(author)
+    status_wl  = isAuthorWhitelisted(author, steem_instance=s)
     status_rep = isRepTooLow(raw_rep)
     days_inact = inactiveDays(author, steem_instance=s)
     max_inact  = validator.get_int('AUTHOR', 'MAX_INACTIVITY_DAYS', 0)

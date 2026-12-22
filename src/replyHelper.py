@@ -28,6 +28,11 @@ parsed_tags = [tag.strip() for tag in post_tags_config_string.split(',') if tag.
 taglist = parsed_tags # taglist is the list of all parsed tags
 initialWaitSeconds = config.getint('BLOG', 'VOTE_DELAY_SECONDS', fallback=600) # Default to 5 minutes if not set
 votePercent = config.getint('BLOG', 'VOTE_PERCENT', fallback=100)
+fullPowerUp = config.getboolean('BLOG', 'FULL_POWER_UP', fallback=False) # True = pay Thoth's own posts 100% as Steem Power
+# Steem's legacy payout field ("percent_steem_dollars"):
+#   0     -> 100% Steem Power (full power-up)
+#   10000 -> network default 50% liquid / 50% Steem Power (the "50% cap")
+percentSteemDollars = 0 if fullPowerUp else 10000
 dry_run = config.getboolean('STEEM', 'DRY_RUN', fallback=False)
 
 def create_beneficiary_list(beneficiary_list, curatedAuthorWeight, delegatorWeight):
@@ -245,7 +250,7 @@ def postReply (comment_item, ai_response_item, item_index, thothAccount, thothPe
 
     comment_options = {
         'max_accepted_payout': '1000000.000 SBD',
-        'percent_steem_dollars': 10000,
+        'percent_steem_dollars': percentSteemDollars,
         'allow_votes': True,
         'allow_curation_rewards': True,
         'extensions': []
