@@ -9,6 +9,7 @@ images/ThothAI2.png
 .env
 config/systemPrompt.txt
 config/userPrompt.txt
+config/authorBlackList.txt
 config/authorWhiteList.txt
 config/delegationScreen.txt
 config/config-social.ini
@@ -19,3 +20,4 @@ Thoth-social.code-workspace
 config/introSystemPrompt.txt
 config/introUserPrompt.txt
 notes/
+TODO.md
